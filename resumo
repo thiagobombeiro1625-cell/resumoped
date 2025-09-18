@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumo de Temas em Pediatria</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .summary-container {
+            max-width: 800px;
+        }
+        .summary-item, .summary-sub-item {
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .summary-item:hover, .summary-sub-item:hover {
+            background-color: #e5e7eb;
+        }
+        .arrow-icon {
+            transition: transform 0.3s ease;
+        }
+        .arrow-down {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="summary-container w-full bg-white rounded-xl shadow-lg p-6 md:p-10 border border-gray-200">
+        <!-- Título Principal -->
+        <h1 class="text-3xl md:text-4xl font-bold text-center mb-6 text-gray-800">Resumo de Temas em Pediatria</h1>
+        <p class="text-center text-gray-600 mb-8">Clique nos tópicos para expandir e ver os detalhes.</p>
+        
+        <!-- Conteúdo do Resumo Interativo -->
+        <div id="summary-content">
+            <!-- 1. Alergia Alimentar e APLV -->
+            <div class="summary-item py-4 px-4 rounded-lg mb-2">
+                <div class="flex items-center justify-between" onclick="toggleDetails(event, 'aplv-details')">
+                    <h2 class="text-lg md:text-xl font-semibold text-gray-900">1. Alergia Alimentar e APLV</h2>
+                    <svg class="arrow-icon w-6 h-6 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 111.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <div id="aplv-details" class="hidden mt-4 pl-4 md:pl-8 space-y-3 text-gray-700 leading-relaxed border-l-2 border-gray-300">
+                    <div class="summary-sub-item py-2 pl-4 rounded-lg mb-2" onclick="toggleDetails(event, 'aplv-definicao')">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base md:text-lg font-semibold text-gray-800">Definição</h3>
+                            <svg class="arrow-icon w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 111.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div id="aplv-definicao" class="hidden mt-2 text-sm md:text-base">
+                            <p>Alergia alimentar é uma resposta do sistema imunológico a um alimento, sendo a Alergia à Proteína do Leite de Vaca (APLV) a mais comum em crianças. É crucial diferenciar de intolerância (ex: à lactose), que é uma dificuldade digestiva.</p>
+                        </div>
+                    </div>
+                    <div class="summary-sub-item py-2 pl-4 rounded-lg mb-2" onclick="toggleDetails(event, 'aplv-manifestacoes')">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base md:text-lg font-semibold text-gray-800">Manifestações Clínicas</h3>
+                            <svg class="arrow-icon w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 111.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div id="aplv-manifestacoes" class="hidden mt-2 text-sm md:text-base">
+                            <p><strong>IgE Mediadas (rápidas):</strong> Urticária, angioedema (inchaço), broncoespasmo e anafilaxia (reação grave).</p>
+                            <p><strong>Não IgE Mediadas (tardias):</strong> Geralmente gastrointestinais. A proctocolite alérgica é uma forma comum em lactentes, manifestando-se como sangue nas fezes em um bebê saudável. Outra forma grave é a enterocolite (FPIES), que causa vômitos intensos e letargia.</p>
+                        </div>
+                    </div>
+                    <div class="summary-sub-item py-2 pl-4 rounded-lg mb-2" onclick="toggleDetails(event, 'aplv-diagnostico')">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base md:text-lg font-semibold text-gray-800">Diagnóstico</h3>
+                            <svg class="arrow-icon w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 111.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div id="aplv-diagnostico" class="hidden mt-2 text-sm md:text-base">
+                            <p>O padrão-ouro é o Teste de Provocação Oral (TPO), que consiste em retirar o alimento suspeito e reintroduzi-lo sob observação. Testes como Prick Test (cutâneo) e RAST (sanguíneo) ajudam a confirmar a sensibilização em reações IgE mediadas.</p>
+                        </div>
+                    </div>
+                    <div class="summary-sub-item py-2 pl-4 rounded-lg" onclick="toggleDetails(event, 'aplv-tratamento')">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base md:text-lg font-semibold text-gray-800">Tratamento da APLV</h3>
+                            <svg class="arrow-icon w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 111.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div id="aplv-tratamento" class="hidden mt-2 text-sm md:text-base">
+                            <p><strong>Bebês em aleitamento materno:</strong> A mãe deve fazer uma dieta de exclusão de leite e derivados.</p>
+                            <p><strong>Bebês em uso de fórmula:</strong> Trocar para uma fórmula extensamente hidrolisada (FEH). Se não houver melhora, usar uma fórmula de aminoácidos (FAA).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Refluxo Gastroesofágico (RGE) e DRGE -->
+            <div class="summary-item py-4 px-4 rounded-lg mb-2">
+                <div class="flex items-center justify-between" onclick="toggleDetails(event, 'rge-details')">
+                    <h2 class="text-lg md:text-xl font-semibold text-gray-900">2. Refluxo Gastroesofágico (RGE) e DRGE</h2>
+                    <svg class="arrow-icon w-6 h-6 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 111.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <div id="rge-details" class="hidden mt-4 pl-4 md:pl-8 space-y-3 text-gray-700 leading-relaxed border-l-2 border-gray-300">
+                    <div class="summary-sub-item py-2 pl-4 rounded-lg mb-2" onclick="toggleDetails(event, 'rge-fisiologico')">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base md:text-lg font-semibold text-gray-800">RGE Fisiológico ("Bebê Feliz")</h3>
+                            <svg class="arrow-icon w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 111.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div id="rge-fisiologico" class="hidden mt-2 text-sm md:text-base">
+                            <p>É o retorno normal do conteúdo do estômago para o esôfago. É extremamente comum em lactentes, que regurgitam mas ganham peso normalmente e não apresentam irritabilidade. O tratamento é conservador: manter o bebê em pé após as mamadas, elevar a cabeceira do berço e evitar roupas apertadas. Não se usa medicação.</p>
+                        </div>
+                    </div>
+                    <div class="summary-sub-item py-2 pl-4 rounded-lg" onclick="toggleDetails(event, 'rge-doenca')">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base md:text-lg font-semibold text-gray-800">DRGE (Doença do Refluxo)</h3>
+                            <svg class="arrow-icon w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 111.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div id="rge-doenca" class="hidden mt-2 text-sm md:text-base">
+                            <p>Ocorre quando o refluxo causa complicações. Os sinais de alarme são: vômitos com sangue, perda de peso, irritabilidade intensa, recusa alimentar e posturas anormais (síndrome de Sandifer).</p>
+                            <p><strong>Manejo da DRGE:</strong> Iniciar com medidas não farmacológicas (as mesmas do RGE fisiológico). Se não melhorar, fazer um teste terapêutico para APLV (excluir a proteína do leite) por 2 a 4 semanas. Se ainda assim não melhorar, considerar o uso de medicamentos como o omeprazol por 4 a 8 semanas. A cirurgia é a última opção para casos muito graves.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Esofagite Eosinofílica e Doenças Pépticas -->
+            <div class="summary-item py-4 px-4 rounded-lg mb-2">
+                <div class="flex items-center justify-between" onclick="toggleDetails(event, 'esofagite-details')">
+                    <h2 class="text-lg md:text-xl font-semibold text-gray-900">3. Esofagite Eosinofílica e Doenças Pépticas</h2>
+                    <svg class="arrow-icon w-6 h-6 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 111.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <div id="esofagite-details" class="hidden mt-4 pl-4 md:pl-8 space-y-3 text-gray-700 leading-relaxed border-l-2 border-gray-300">
+                    <div class="summary-sub-item py-2 pl-4 rounded-lg mb-2" onclick="toggleDetails(event, 'esofagite-ee')">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base md:text-lg font-semibold text-gray-800">Esofagite Eosinofílica (EE)</h3>
+                            <svg class="arrow-icon w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 111.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div id="esofagite-ee" class="hidden mt-2 text-sm md:text-base">
+                            <p>Doença alérgica crônica do esôfago. Os principais sintomas são dificuldade para engolir (disfagia) e impactação alimentar. O diagnóstico é feito por endoscopia com biópsia, que deve mostrar ≥ 15 eosinófilos por campo.</p>
+                        </div>
+                    </div>
+                    <div class="summary-sub-item py-2 pl-4 rounded-lg" onclick="toggleDetails(event, 'esofagite-ulcera')">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base md:text-lg font-semibold text-gray-800">Úlcera Duodenal</h3>
+                            <svg class="arrow-icon w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 111.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div id="esofagite-ulcera" class="hidden mt-2 text-sm md:text-base">
+                            <p>A principal causa (mais de 90%) é a infecção pela bactéria H. pylori. O sintoma clássico é a dor em queimação que melhora ao comer ("fome dolorosa"). O tratamento é a terapia tripla por 14 dias (IBP + Claritromicina + Amoxicilina).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 4. Diarreia -->
+            <div class="summary-item py-4 px-4 rounded-lg mb-2">
+                <div class="flex items-center justify-between" onclick="toggleDetails(event, 'diarreia-details')">
+                    <h2 class="text-lg md:text-xl font-semibold text-gray-900">4. Diarreia</h2>
+                    <svg class="arrow-icon w-6 h-6 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 111.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <div id="diarreia-details" class="hidden mt-4 pl-4 md:pl-8 space-y-3 text-gray-700 leading-relaxed border-l-2 border-gray-300">
+                    <div class="summary-sub-item py-2 pl-4 rounded-lg mb-2" onclick="toggleDetails(event, 'diarreia-classificacao')">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base md:text-lg font-semibold text-gray-800">Classificação</h3>
+                            <svg class="arrow-icon w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 111.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div id="diarreia-classificacao" class="hidden mt-2 text-sm md:text-base">
+                            <p>Aguda (até 14 dias), Persistente (>14 dias) e Crônica (>30 dias).</p>
+                        </div>
+                    </div>
+                    <div class="summary-sub-item py-2 pl-4 rounded-lg mb-2" onclick="toggleDetails(event, 'diarreia-tipos')">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base md:text-lg font-semibold text-gray-800">Tipos e Causas</h3>
+                            <svg class="arrow-icon w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 111.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div id="diarreia-tipos" class="hidden mt-2 text-sm md:text-base">
+                            <p><strong>Secretora:</strong> Aquosa, volumosa, não melhora com jejum (ex: Cólera).</p>
+                            <p><strong>Osmótica:</strong> Aquosa, melhora com o jejum (ex: Intolerância à lactose).</p>
+                            <p><strong>Inflamatória/Invasiva (Disenteria):</strong> Presença de sangue e muco, geralmente com febre (ex: Shigella).</p>
+                        </div>
+                    </div>
+                    <div class="summary-sub-item py-2 pl-4 rounded-lg" onclick="toggleDetails(event, 'diarreia-cronica')">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base md:text-lg font-semibold text-gray-800">Diarreia Crônica</h3>
+                            <svg class="arrow-icon w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 111.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div id="diarreia-cronica" class="hidden mt-2 text-sm md:text-base">
+                            <p>As principais causas a serem investigadas são Doença Celíaca, Fibrose Cística e Doença Inflamatória Intestinal. O exame inicial mais importante para triagem de Doença Celíaca é o anticorpo antitransglutaminase IgA.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 5. Constipação Intestinal -->
+            <div class="summary-item py-4 px-4 rounded-lg mb-2">
+                <div class="flex items-center justify-between" onclick="toggleDetails(event, 'constipacao-details')">
+                    <h2 class="text-lg md:text-xl font-semibold text-gray-900">5. Constipação Intestinal</h2>
+                    <svg class="arrow-icon w-6 h-6 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 111.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <div id="constipacao-details" class="hidden mt-4 pl-4 md:pl-8 space-y-3 text-gray-700 leading-relaxed border-l-2 border-gray-300">
+                    <div class="summary-sub-item py-2 pl-4 rounded-lg mb-2" onclick="toggleDetails(event, 'constipacao-definicao')">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base md:text-lg font-semibold text-gray-800">Definição</h3>
+                            <svg class="arrow-icon w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 111.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div id="constipacao-definicao" class="hidden mt-2 text-sm md:text-base">
+                            <p>A constipação funcional é responsável por 95% dos casos. É definida pela eliminação de fezes endurecidas com dor ou esforço, geralmente com menos de 3 evacuações por semana.</p>
+                        </div>
+                    </div>
+                    <div class="summary-sub-item py-2 pl-4 rounded-lg mb-2" onclick="toggleDetails(event, 'constipacao-ciclo')">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base md:text-lg font-semibold text-gray-800">Ciclo Vicioso</h3>
+                            <svg class="arrow-icon w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 111.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div id="constipacao-ciclo" class="hidden mt-2 text-sm md:text-base">
+                            <p>A criança sente dor ao evacuar fezes duras → retém as fezes por medo → as fezes acumulam e ressecam ainda mais → a próxima evacuação é mais dolorosa ainda. Isso pode levar ao escape fecal (encoprese).</p>
+                        </div>
+                    </div>
+                    <div class="summary-sub-item py-2 pl-4 rounded-lg mb-2" onclick="toggleDetails(event, 'constipacao-diagnostico')">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base md:text-lg font-semibold text-gray-800">Diagnóstico Diferencial</h3>
+                            <svg class="arrow-icon w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 111.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div id="constipacao-diagnostico" class="hidden mt-2 text-sm md:text-base">
+                            <p><strong>Doença de Hirschsprung:</strong> Doença congênita com ausência de nervos no intestino. Os sinais de alerta são: atraso na eliminação do mecônio (>48h), fezes em fita e distensão abdominal.</p>
+                        </div>
+                    </div>
+                    <div class="summary-sub-item py-2 pl-4 rounded-lg" onclick="toggleDetails(event, 'constipacao-tratamento')">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base md:text-lg font-semibold text-gray-800">Tratamento</h3>
+                            <svg class="arrow-icon w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 111.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div id="constipacao-tratamento" class="hidden mt-2 text-sm md:text-base">
+                            <p>O objetivo é quebrar o ciclo vicioso. Inicia-se com a desimpactação (se houver fecaloma) e depois a manutenção, sendo o Polietilenoglicol (PEG) 3350 ou 4000 o laxante osmótico de primeira escolha e o mais indicado.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="text-center text-gray-500 text-xs mt-8">Resumo de Temas em Pediatria (7º Período)</p>
+    </div>
+
+    <script>
+        function toggleDetails(event, elementId) {
+            // Stop propagation for nested toggles to prevent parent from closing
+            if (event) {
+                event.stopPropagation();
+            }
+            
+            const detailsElement = document.getElementById(elementId);
+            if (detailsElement) {
+                const arrowElement = detailsElement.previousElementSibling.querySelector('.arrow-icon');
+                
+                // Toggle visibility of the details section
+                detailsElement.classList.toggle('hidden');
+                
+                // Toggle the arrow icon's rotation
+                if (arrowElement) {
+                    arrowElement.classList.toggle('arrow-down');
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
